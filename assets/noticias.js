@@ -8,6 +8,21 @@
    Fotos ficam na pasta assets/news/. */
 const noticias = [
   {
+    id:"beica-seca-do-artilheiro", cover:"beica-seca.jpg", kicker:"Destaque", title:"⚽ A seca do artilheiro: Beiça vive momento delicado no Morpheus",
+    date:"2026-11-28", author:"Redação Morpheus",
+    summary:"Um período sem balançar as redes, sente a pressão da torcida e busca reencontrar o caminho dos gols.",
+    body:[
+      "O momento não é dos melhores para Beiça. Conhecido pelo faro de gol, o atacante atravessa uma fase complicada, acumulando partidas sem conseguir marcar.",
+      "Nos bastidores, o clima é de preocupação. A torcida, acostumada a comemorar seus gols, começa a demonstrar impaciência. Nas arquibancadas e nas conversas entre torcedores, a pergunta é inevitável: **onde foi parar o Super Beiça?**",
+      "Fontes próximas ao elenco indicam que a pressão já começa a pesar sobre o craque. O atacante estaria abatido com a falta de gols e consciente de que precisa dar uma resposta dentro de campo.",
+      "No CT, fofocas estão rolando, companheiros de equipe já estão de olho em sua posição!",
+      "A comissão técnica, por sua vez, ainda acredita na recuperação do goleador. Afinal, qualidade ele tem. O que falta agora é colocar a bola no fundo da rede.",
+      "O relógio está correndo, a torcida está esperando e pede gols.",
+      "**Será apenas uma fase ruim ou estamos diante de uma crise de confiança?**",
+      "Uma coisa é certa: o Morpheus precisa do seu artilheiro de volta!",
+    ]
+  },
+  {
     id:"pettmant-contratado", cover:"pettmant-contratado.jpg", kicker:"Contratação", title:"Bem-vindo, Pettmant! Morpheus anuncia o paredão",
     date:"2026-11-27", author:"Redação Morpheus",
     summary:"Um dos melhores goleiros da atualidade veste a camisa do Morpheus: 89 de overall e 32 defesas nos 4 primeiros jogos.",
