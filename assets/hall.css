@@ -1,7 +1,7 @@
 /* ===== Hall da Fama ===== */
 /* plano de fundo da página inteira: fica parado atrás do conteúdo (assets/hall/fundo-pagina.jpg) */
 body[data-page="hall"]::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(8,8,10,.28),rgba(8,8,10,.42)),url("hall/fundo-pagina.jpg?v=1") center/cover no-repeat}
+  background:linear-gradient(180deg,rgba(8,8,10,.72),rgba(8,8,10,.82)),url("hall/fundo-pagina.jpg?v=1") center/cover no-repeat}
 /* leitura sobre a imagem: rodapé com fundo escuro e aviso de "sem campeonatos" centralizado */
 body[data-page="hall"] footer{background:rgba(8,8,10,.88)}
 .hf-sala .sec-sub{width:fit-content;max-width:100%;margin:0 auto;padding:12px 20px;text-align:center;color:#ece9f2;background:rgba(8,8,10,.82);border:1px solid rgba(233,185,73,.45);border-radius:12px}
