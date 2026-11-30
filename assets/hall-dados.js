@@ -3,7 +3,10 @@
 
    Campos do campeonato:
      id, tipo ("copa" | "brasileirao"), nome, edicao, status ("andamento" | "encerrado"),
-     mostrar : ESCOLHA do que entra no Hall. false = o campeonato não aparece na página (os dados ficam guardados). Sem o campo = aparece.
+     campeonato : id do campeonato no banco (liga esta sala à escolha feita no painel)
+     mostrar : a ESCOLHA do que entra no Hall é feita no painel (Campeonato > "Mostrar no Hall da Fama"). Este campo é só a reserva,
+               usada sem conexão ou antes de rodar o supabase-campeonato-hall.sql: false = fica de fora. Sem o campo = aparece.
+               Campeonato marcado no painel que ainda não está nesta lista aparece com os prêmios "A definir".
      ate   : data dos números parciais (ex.: "26/11"). Some quando o campeonato é encerrado.
      fundo   : imagem da sala de troféus daquele campeonato (arquivo em assets/hall/), com a taça em destaque. Vazio = sala padrão.
      trofeu  : imagem só da taça (PNG sem fundo, em assets/hall/). Vazio = taça desenhada. Só aparece se não houver "fundo".
@@ -18,6 +21,7 @@
    Prêmio sem jogador ainda = "A definir". */
 const hallDaFama = [
   { id: "copa-begin", tipo: "copa", nome: "Copa Begin", edicao: "1ª Edição", status: "andamento", ate: "26/11",
+    campeonato: "3bb38a82-21b3-4439-aa3e-e9ef4ed0413c",
     mostrar: false,   /* a 1ª edição não terminou: fica fora do Hall (pedido de 30/11) */
     fundo: "", trofeu: "", link: "campeonato.html?c=3bb38a82-21b3-4439-aa3e-e9ef4ed0413c", campeao: null,
     premios: {
@@ -27,6 +31,7 @@ const hallDaFama = [
         { psn: "Beica97", time: "Morpheus FC" }, { psn: "DY198802", time: "Toca e passa 26" }, { psn: "KALLEN_COUTINHO", time: "Matrix FC" }] },
       goleiro: { psn: "Castro_CRF_", time: "Toca e passa 26", parcial: true, stats: { def: 2, gs: 0, j: 1 } } } },
   { id: "brasileirao-fc27", tipo: "brasileirao", nome: "Brasileirão FC27", edicao: "", status: "andamento", ate: "26/11",
+    campeonato: "87d28a13-90ab-4113-b43a-3ba8eb0235f6",
     mostrar: true,
     fundo: "", trofeu: "", link: "campeonato.html?c=87d28a13-90ab-4113-b43a-3ba8eb0235f6", campeao: null,
     premios: {

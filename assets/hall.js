@@ -21,8 +21,32 @@
         mvp: null,
         goleiro: { psn: "Luvas7", time: "Real Várzea", parcial: true, stats: { def: 21, gs: 4, j: 4 } } } }
   ];
-  /* só entram os campeonatos escolhidos: "mostrar: false" em hall-dados.js deixa o campeonato de fora */
-  const lista = (demo ? DEMO : (typeof hallDaFama !== "undefined" ? hallDaFama : [])).filter(c => c.mostrar !== false);
+  const dados = typeof hallDaFama !== "undefined" ? hallDaFama : [];
+
+  /* Quais campeonatos entram: a escolha é feita no painel (Campeonato > "Mostrar no Hall da Fama").
+     Sem conexão, ou antes de rodar o supabase-campeonato-hall.sql, vale o "mostrar" de hall-dados.js. */
+  async function escolhidos() {
+    if (demo) return DEMO;
+    const local = dados.filter(c => c.mostrar !== false);
+    const S = window.SUPABASE || {};
+    if (!S.url || !S.key) return local;
+    try {
+      const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 6000);
+      const headers = S.key.startsWith("eyJ") ? { apikey: S.key, Authorization: "Bearer " + S.key } : { apikey: S.key };
+      const r = await fetch(`${S.url}/rest/v1/campeonatos?select=*&publico=eq.true&order=created_at.asc`, { headers, signal: ctl.signal });
+      clearTimeout(t);
+      const banco = r.ok ? await r.json() : [];
+      if (!banco.some(c => "hall" in c)) return local;
+      const marcados = banco.filter(c => c.hall);
+      /* primeiro os que já têm sala preenchida (na ordem do arquivo); os demais ganham uma sala "A definir" */
+      const prontos = dados.filter(d => marcados.some(c => c.id === d.campeonato));
+      const novos = marcados.filter(c => !dados.some(d => d.campeonato === c.id)).map(c => ({
+        id: "camp-" + c.id, campeonato: c.id, tipo: c.formato === "pontos" ? "brasileirao" : "copa", nome: c.nome, edicao: c.edicao,
+        status: c.status === "encerrado" ? "encerrado" : "andamento", link: "campeonato.html?c=" + encodeURIComponent(c.id), campeao: null, premios: {} }));
+      return prontos.concat(novos);
+    } catch (e) { return local; }
+  }
+
   const plural = (n, um, varios) => n === 1 ? um : varios;
 
   /* "nome - clube" na mesma linha (se não couber, o traço fica com o nome e o clube desce inteiro) */
@@ -91,6 +115,7 @@
       </div></section>`;
   };
 
+  const desenhar = lista => {
   const fechados = lista.filter(c => c.status === "encerrado").length;
   const hero = `<header class="hf-hero"><div class="wrap">
     <div class="eyebrow">Morpheus FC</div><h1>Hall da Fama</h1>
@@ -106,4 +131,9 @@
   const links = [...document.querySelectorAll(".hf-subnav a")];
   const espia = () => { let atual = ""; links.forEach(a => { const el = document.getElementById(a.getAttribute("href").slice(1)); if (el && el.getBoundingClientRect().top <= 180) atual = a.getAttribute("href"); }); links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === atual)); };
   if (links.length) { addEventListener("scroll", () => { clearTimeout(espia.t); espia.t = setTimeout(espia, 60); }, { passive: true }); espia(); }
+  /* as salas entram depois da consulta: refaz o salto para a âncora do endereço (#sala) */
+  const alvo = location.hash && document.getElementById(location.hash.slice(1));
+  if (alvo) alvo.scrollIntoView();
+  };
+  escolhidos().then(desenhar);
 })();

@@ -107,6 +107,7 @@ Melhor goleiro | O prêmio de Melhor Goleiro será concedido ao atleta que apres
     const chips = camps.map(c => `<button class="fbtn${!criando && c.id === selId ? " on" : ""}" data-c="${esc(c.id)}">${esc(c.nome)}${c.edicao ? " · " + esc(c.edicao) : ""}${c.publico ? "" : " (oculto)"}</button>`).join("");
     const c = cur || { nome: "Copa Morpheus", edicao: "1ª Edição", slogan: "16 clubes. Um troféu. Só um campeão.", status: "inscricoes", num_times: 16, formato: "grupos", inicio: null, plataformas: "PlayStation, Xbox e PC", publico: false, fotos: {}, premios: null, regras: null };
     const cPts = c.formato === "pontos";
+    const temHall = camps.some(x => "hall" in x);   /* a coluna só existe depois de rodar o supabase-campeonato-hall.sql */
     const optsNum = (p, sel) => nums(p).map(n => `<option value="${n}"${n === sel ? " selected" : ""}>${n} times</option>`).join("");
     const form = `
       <form class="panel" id="cform"><h3>${cur ? "Dados do campeonato" : "Novo campeonato"}</h3>
@@ -127,6 +128,8 @@ Melhor goleiro | O prêmio de Melhor Goleiro será concedido ao atleta que apres
           <div class="cmpa-fotos">${FOTOS.map(([k, l]) => `<label>${l}<input name="foto_${k}" value="${esc((c.fotos || {})[k] || "")}" placeholder="camp-${k}.jpg"></label>`).join("")}</div>
         </details>
         <label class="adm-check"><input type="checkbox" name="publico"${c.publico ? " checked" : ""}> Mostrar este campeonato no site</label>
+        <label class="adm-check"><input type="checkbox" name="hall"${c.hall ? " checked" : ""}${temHall ? "" : " disabled"}> Mostrar no Hall da Fama</label>
+        <div class="adm-help">${temHall ? "Só aparece no Hall se o campeonato também estiver visível no site." : "Para liberar essa opção, rode o arquivo <b>supabase-campeonato-hall.sql</b> no Supabase (SQL Editor) e recarregue esta página."}</div>
         <div class="adm-actions"><button class="btn btn-gold" type="submit">${cur ? "Salvar alterações" : "Criar campeonato"}</button>
           ${cur ? `<button class="btn btn-ghost" type="button" id="cdel">Excluir campeonato</button>` : (camps.length ? `<button class="btn btn-ghost" type="button" id="ccancel">Cancelar</button>` : "")}</div>
       </form>`;
@@ -213,6 +216,7 @@ Melhor goleiro | O prêmio de Melhor Goleiro será concedido ao atleta que apres
       /* o campo "formato" só é enviado quando é pontos corridos, ou quando a coluna já existe: assim nada quebra antes de rodar o supabase-campeonato-pontos.sql */
       const estilo = f.get("formato") || (cur && cur.formato) || "grupos";
       if (estilo === "pontos" || (cur && "formato" in cur)) row.formato = estilo;
+      if (temHall) row.hall = f.get("hall") === "on";
       if (cur && row.num_times < times.length) return say(`Já há ${times.length} times inscritos; a quantidade não pode ser menor.`, false);
       const r = cur ? await sb.from("campeonatos").update(row).eq("id", cur.id) : await sb.from("campeonatos").insert(row).select();
       if (r.error) return say(/formato|num_times|check/i.test(errText(r.error)) ? "O banco ainda não aceita esse estilo/quantidade de times. Rode o arquivo supabase-campeonato-pontos.sql no Supabase (SQL Editor) e tente de novo. (" + errText(r.error) + ")" : errText(r.error), false);
