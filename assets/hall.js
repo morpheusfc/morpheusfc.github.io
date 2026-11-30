@@ -21,7 +21,9 @@
         mvp: null,
         goleiro: { psn: "Luvas7", time: "Real Várzea", parcial: true, stats: { def: 21, gs: 4, j: 4 } } } }
   ];
-  const lista = (demo ? DEMO : (typeof hallDaFama !== "undefined" ? hallDaFama : [])).slice();
+  /* só entram os campeonatos escolhidos: "mostrar: false" em hall-dados.js deixa o campeonato de fora */
+  const lista = (demo ? DEMO : (typeof hallDaFama !== "undefined" ? hallDaFama : [])).filter(c => c.mostrar !== false);
+  const plural = (n, um, varios) => n === 1 ? um : varios;
 
   /* "nome - clube" na mesma linha (se não couber, o traço fica com o nome e o clube desce inteiro) */
   const comClube = (nome, time) => `${esc(nome)}${time ? `<span class="hf-traco">&nbsp;-</span> <span class="hf-clube">${esc(time)}</span>` : ""}`;
@@ -94,7 +96,7 @@
     <div class="eyebrow">Morpheus FC</div><h1>Hall da Fama</h1>
     <p>Aqui ficam os campeões e os melhores de cada campeonato: artilheiro, garçom, MVP e melhor goleiro.</p>
     ${demo ? `<div class="hf-demo">Prévia com dados fictícios. A página real mostra só os campeonatos do site.</div>` : ""}
-    <div class="hf-nums"><div><b>${lista.length}</b><span>campeonatos</span></div><div><b>${fechados}</b><span>encerrados</span></div><div><b>${fechados * 4}</b><span>prêmios entregues</span></div></div>
+    <div class="hf-nums"><div><b>${lista.length}</b><span>${plural(lista.length, "campeonato", "campeonatos")}</span></div><div><b>${fechados}</b><span>${plural(fechados, "encerrado", "encerrados")}</span></div><div><b>${fechados * 4}</b><span>prêmios entregues</span></div></div>
   </div></header>`;
 
   const subnav = lista.length > 1 ? `<div class="hf-subnav"><div class="wrap">${lista.map(c => `<a href="#${esc(c.id)}">${esc(c.nome)}</a>`).join("")}</div></div>` : "";
