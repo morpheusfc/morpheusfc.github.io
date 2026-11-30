@@ -141,7 +141,12 @@ async function carregaCampeonato() {
   const jogou = j => j.gc !== null && j.gf !== null;
   const cor = n => { let h = 0; for (const c of n) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
   const sigla = n => n.split(/\s+/).filter(w => w.length > 2 || /^[A-Z]/.test(w)).slice(0, 2).map(w => w[0]).join("").toUpperCase() || n.slice(0, 2).toUpperCase();
-  const escudo = (t, cls = "") => `<span class="cp-shield ${cls}" style="--h:${cor(t.nome)}">${esc(sigla(t.nome))}</span>`;
+  /* escudo original quando o clube está em campeonatoEscudos (campeonato-dados.js); senão, iniciais coloridas */
+  const chaveEscudo = n => norm(String(n || "").replace(/[​-‏⁠﻿]/g, ""));   /* nomes colados no painel às vezes trazem caracteres invisíveis */
+  const ESCUDOS = Object.fromEntries(Object.entries(typeof campeonatoEscudos !== "undefined" ? campeonatoEscudos : {}).map(([n, f]) => [chaveEscudo(n), f]));
+  const escudo = (t, cls = "") => { const f = ESCUDOS[chaveEscudo(t.nome)];
+    return f ? `<span class="cp-shield img ${cls}"><img src="assets/escudos/${esc(f)}?v=${ASSET_V}" alt=""></span>`
+      : `<span class="cp-shield ${cls}" style="--h:${cor(t.nome)}">${esc(sigla(t.nome))}</span>`; };
 
   /* classificação de cada grupo */
   function tabela(g) {

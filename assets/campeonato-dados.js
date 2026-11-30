@@ -69,5 +69,18 @@ const campeonatoDados = [
     fora:[{psn:"rodrigobqueiroz",g:0,a:1,m:0,pos:"M"}]}}
 ];
 
+/* Escudos originais dos clubes (arquivos em assets/escudos/, 320 x 320). Use o nome do time como está no painel.
+   Time que não está nesta lista continua com o escudo de iniciais. */
+const campeonatoEscudos = {
+  "Morpheus FC": "morpheus-fc.jpg",
+  "Club União": "club-uniao.jpg",
+  "DESPORTIVO EC": "desportivo-ec.jpg",
+  "FerroVelho": "ferrovelho.jpg",
+  "FURIACG": "furiacg.jpg",
+  "Giuseppe Camole": "giuseppe-camole.jpg",
+  "Manja Chester": "manja-chester.jpg",
+  "TSIIX ESPORTS": "tsiix-esports.jpg"
+};
+
 /* Fotos de fundo padrão do campeonato (arquivos em assets/bg/). Valem para qualquer campeonato; o que você preencher no painel (aba Campeonato > Fotos de fundo) tem prioridade. */
 const campeonatoFotos = { hero: "camp-hero.jpg", grupos: "camp-grupos.jpg", matamata: "camp-matamata.jpg" };
