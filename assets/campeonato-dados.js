@@ -79,6 +79,7 @@ const campeonatoEscudos = {
   "FURIACG": "furiacg.jpg",
   "Giuseppe Camole": "giuseppe-camole.jpg",
   "Manja Chester": "manja-chester.jpg",
+  "Matrix FC": "matrix-fc.jpg",
   "TSIIX ESPORTS": "tsiix-esports.jpg"
 };
 
