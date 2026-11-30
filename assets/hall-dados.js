@@ -8,8 +8,9 @@
                usada sem conexão ou antes de rodar o supabase-campeonato-hall.sql: false = fica de fora. Sem o campo = aparece.
                Campeonato marcado no painel que ainda não está nesta lista aparece com os prêmios "A definir".
      ate   : data dos números parciais (ex.: "26/11"). Some quando o campeonato é encerrado.
-     fundo   : imagem da sala de troféus daquele campeonato (arquivo em assets/hall/), com a taça em destaque. Vazio = sala padrão.
-     trofeu  : imagem só da taça (PNG sem fundo, em assets/hall/). Vazio = taça desenhada. Só aparece se não houver "fundo".
+     fundo   : imagem da sala de troféus daquele campeonato (arquivo em assets/hall/), com a taça em destaque.
+               Vazio = aparece o fundo da página (assets/hall/fundo-pagina.jpg).
+     trofeu  : imagem só da taça (PNG sem fundo, em assets/hall/). Vazio = vale a taça do fundo. Só aparece se não houver "fundo".
      link    : página do campeonato (campeonato.html?c=<id>)
      campeao : { nome, foto } (foto = escudo/card do campeão, em assets/hall/; opcional)
      premios : { artilheiro, garcom, mvp, goleiro }, cada um { psn, time, foto, parcial, stats }
