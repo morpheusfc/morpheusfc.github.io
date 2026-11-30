@@ -142,7 +142,7 @@ async function carregaCampeonato() {
   const cor = n => { let h = 0; for (const c of n) h = (h * 31 + c.charCodeAt(0)) % 360; return h; };
   const sigla = n => n.split(/\s+/).filter(w => w.length > 2 || /^[A-Z]/.test(w)).slice(0, 2).map(w => w[0]).join("").toUpperCase() || n.slice(0, 2).toUpperCase();
   /* escudo original quando o clube está em campeonatoEscudos (campeonato-dados.js); senão, iniciais coloridas */
-  const chaveEscudo = n => norm(String(n || "").replace(/[200B-200F2060FEFF]/g, ""));   /* nomes colados no painel às vezes trazem caracteres invisíveis */
+  const chaveEscudo = n => norm(String(n || "").replace(/\p{Cf}/gu, ""));   /* nomes colados no painel às vezes trazem caracteres invisíveis */
   const ESCUDOS = Object.fromEntries(Object.entries(typeof campeonatoEscudos !== "undefined" ? campeonatoEscudos : {}).map(([n, f]) => [chaveEscudo(n), f]));
   const escudo = (t, cls = "") => { const f = ESCUDOS[chaveEscudo(t.nome)];
     return f ? `<span class="cp-shield img ${cls}"><img src="assets/escudos/${esc(f)}?v=${ASSET_V}" alt=""></span>`
