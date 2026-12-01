@@ -67,10 +67,6 @@ const campeonatoDados = [
    stats:{
     casa:[{psn:"EVARISTO 420",g:1,a:0,m:0,pos:"F"},{psn:"JosephDrogas",g:0,a:1,m:0,pos:"M"},{psn:"CarlsEd12",g:0,a:0,m:0,pos:"G",def:0,gs:1}],
     fora:[{psn:"rodrigobqueiroz",g:0,a:1,m:0,pos:"M"}]}},
-  {fase:"grupos", casa:"Giuseppe Camole", fora:"União XI", gc:1, gf:2, hora:"2026-11-30T21:34",
-   stats:{
-    casa:[{psn:"PEDROJUNQUE",g:0,a:0,m:0,pos:"F"},{psn:"rafaelcds-",g:0,a:0,m:0,pos:"F"},{psn:"jotaGIGA",g:0,a:0,m:0,pos:"M"},{psn:"bbtoken",g:0,a:1,m:0,pos:"D"},{psn:"Godoyy41",g:0,a:0,m:0,pos:"M"},{psn:"matheuschavao3",g:0,a:0,m:0,pos:"M"},{psn:"botelho_gabriel2",g:0,a:0,m:0,pos:"M"},{psn:"cunhaarthur",g:0,a:0,m:0,pos:"D"},{psn:"Luizeduardo404",g:0,a:0,m:0,pos:"D"}],
-    fora:[{psn:"Filype_Fera",g:0,a:0,m:0,pos:"D"},{psn:"D1gu1nhoGAmer34",g:0,a:0,m:0,pos:"M"},{psn:"Edipo32",g:0,a:0,m:0,pos:"G",def:1,gs:1},{psn:"smarquinhos930-d",g:1,a:0,m:0,pos:"F"},{psn:"LucasCobret",g:0,a:0,m:0,pos:"M"},{psn:"Caio Peixoto624",g:0,a:0,m:0,pos:"M"},{psn:"Henrique_Brab0",g:0,a:0,m:0,pos:"D"},{psn:"satu01pro",g:0,a:0,m:0,pos:"M"},{psn:"Chieza5056",g:1,a:0,m:0,pos:"M"},{psn:"crvgfbzzin",g:0,a:0,m:1,pos:"D"},{psn:"ruudgull1t",g:0,a:1,m:0,pos:"F"}]}},
   {fase:"grupos", casa:"Morpheus FC", fora:"FURIACG", gc:2, gf:5, hora:"2026-11-30T22:03",
    stats:{
     casa:[{psn:"ViboxBeats",g:0,a:0,m:0,pos:"M"},{psn:"Beica97",g:2,a:0,m:0,pos:"F"},{psn:"Pettmant",g:0,a:0,m:0,pos:"G",def:4,gs:5},{psn:"coelho_everton",g:0,a:0,m:0,pos:"M"},{psn:"Maneel444",g:0,a:0,m:0,pos:"D"},{psn:"Habutrers",g:0,a:2,m:0,pos:"F"},{psn:"alice_farias09",g:0,a:0,m:0,pos:"M"},{psn:"Landao_da_massa",g:0,a:0,m:0,pos:"M"},{psn:"igorferreiragc",g:0,a:0,m:0,pos:"M"},{psn:"Trclokko_01",g:0,a:0,m:0,pos:"D"}],
