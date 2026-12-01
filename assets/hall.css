@@ -5,9 +5,6 @@ body[data-page="hall"]::before{content:"";position:fixed;inset:0;z-index:-1;poin
 /* leitura sobre a imagem: rodapé com fundo escuro e aviso de "sem campeonatos" centralizado */
 body[data-page="hall"] footer{background:rgba(8,8,10,.88)}
 .hf-sala .sec-sub{width:fit-content;max-width:100%;margin:0 auto;padding:12px 20px;text-align:center;color:#ece9f2;background:rgba(8,8,10,.82);border:1px solid rgba(233,185,73,.45);border-radius:12px}
-/* o fundo já tem a taça: a taça desenhada sai e fica o espaço para a imagem aparecer */
-body[data-page="hall"] .hf-palco>svg.hf-taca{display:none}
-body[data-page="hall"] .hf-palco{padding-top:clamp(120px,22vw,260px)}
 .hf-hero{position:relative;padding:54px 0 40px;overflow:hidden;text-align:center;background:radial-gradient(52% 75% at 50% 45%,rgba(8,8,10,.78),transparent 100%)}
 .hf-hero p,.hf-hero .eyebrow{text-shadow:0 2px 14px rgba(0,0,0,.9)}
 .hf-hero h1{filter:drop-shadow(0 4px 18px rgba(0,0,0,.9))}
@@ -46,18 +43,44 @@ body[data-page="hall"] .hf-palco{padding-top:clamp(120px,22vw,260px)}
 .hf-status.live{color:var(--win);border-color:rgba(61,220,151,.45)}.hf-status.live i{background:var(--win)}
 .hf-status.fim{color:var(--gold-soft);border-color:rgba(233,185,73,.5)}
 
-/* taça em destaque + prateleira */
-.hf-palco{position:relative;display:grid;justify-items:center;gap:14px;padding:26px 0 40px}
-.hf-palco::before{content:"";position:absolute;left:50%;top:6%;width:min(420px,70%);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(233,185,73,.34),transparent 68%);filter:blur(12px);pointer-events:none}
-.hf-palco::after{content:"";position:absolute;left:0;right:0;bottom:22px;height:3px;background:linear-gradient(90deg,transparent,rgba(233,185,73,.55),transparent);box-shadow:0 8px 30px rgba(233,185,73,.25)}
-.hf-taca{position:relative;width:min(190px,48vw);height:auto;filter:drop-shadow(0 18px 30px rgba(233,185,73,.4));animation:hffloat 5s ease-in-out infinite}
-.hf-taca.img{width:min(240px,60vw)}
-@keyframes hffloat{50%{transform:translateY(-8px)}}
+/* taça própria da sala (só quando o campeonato tem "fundo" ou "trofeu") */
+.hf-palco{display:grid;justify-items:center;padding:26px 0 20px}
+.hf-taca{width:min(240px,60vw);height:auto;filter:drop-shadow(0 18px 30px rgba(233,185,73,.4))}
 .hf-vao{height:clamp(150px,26vw,300px)}
-.hf-placa{position:relative;display:grid;justify-items:center;gap:2px;padding:10px 26px 12px;border-radius:12px;border:1px solid rgba(233,185,73,.6);background:linear-gradient(180deg,rgba(40,31,12,.92),rgba(14,11,6,.94));box-shadow:0 10px 30px rgba(0,0,0,.5);text-align:center}
-.hf-placa span{font-family:var(--font-display);letter-spacing:.3em;text-transform:uppercase;font-size:12px;color:var(--gold)}
-.hf-placa b{font-family:var(--font-display);font-size:clamp(24px,4vw,34px);text-transform:uppercase;line-height:1}
-.hf-placa.vazio b{color:var(--muted);font-size:clamp(18px,3vw,24px);letter-spacing:.04em}
+
+/* destaque acima dos premiados: escudo do campeão (1 coluna) e vídeo 16:9 (3 colunas), alinhados com os cards */
+.hf-destaque{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:clamp(28px,6vw,64px) 0 26px}
+.hf-campeao{grid-column:span 1;display:flex;flex-direction:column;margin:0;min-width:0;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,rgba(30,24,12,.94),rgba(14,13,18,.96));border:1px solid rgba(233,185,73,.45);box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07)}
+/* a altura do quadro acompanha a do vídeo: a imagem se encaixa no espaço que sobrar, sem cortar */
+.hf-escudo{position:relative;flex:1 1 0;min-height:150px;background:radial-gradient(60% 55% at 50% 45%,rgba(233,185,73,.22),transparent 72%)}
+.hf-escudo img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:contain;z-index:1}
+.hf-escudo img+svg{display:none}
+.hf-escudo svg{position:absolute;inset:0;margin:auto;width:52%;max-height:74%;fill:rgba(233,185,73,.12);stroke:rgba(233,185,73,.55);stroke-width:2.5}
+.hf-escudo svg text{font-family:var(--font-display);font-weight:800;font-size:60px;fill:rgba(233,185,73,.7);stroke:none}
+.hf-campeao figcaption{display:grid;justify-items:center;gap:2px;padding:8px 10px 14px;text-align:center}
+.hf-campeao figcaption small{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.hf-campeao figcaption b{font-family:var(--font-display);font-size:clamp(20px,2.4vw,28px);font-weight:800;line-height:1.05;text-transform:uppercase;overflow-wrap:anywhere}
+.hf-campeao.vazio{border-color:rgba(233,185,73,.28)}
+.hf-campeao.vazio figcaption b{color:var(--muted);font-size:clamp(16px,1.8vw,21px)}
+.hf-video{grid-column:span 3;position:relative;aspect-ratio:16/9;min-width:0;border-radius:16px;overflow:hidden;background:#07070a;border:2px solid var(--gold);box-shadow:0 24px 55px rgba(0,0,0,.65),0 0 40px rgba(233,185,73,.22)}
+.hf-video iframe,.hf-video video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#000}
+.hf-video.vazio{display:grid;place-items:center;background:radial-gradient(60% 60% at 50% 45%,rgba(233,185,73,.16),transparent 75%),rgba(10,10,14,.92)}
+.hf-video.vazio div{display:grid;justify-items:center;gap:12px}
+.hf-video.vazio i{display:grid;place-items:center;width:clamp(52px,7vw,78px);aspect-ratio:1;border-radius:50%;border:2px solid var(--gold);color:var(--gold);font-style:normal;font-size:clamp(18px,2.4vw,26px);padding-left:4px}
+.hf-video.vazio b{font-family:var(--font-display);font-size:clamp(18px,2.4vw,26px);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft)}
+@media(max-width:700px){
+  .hf-destaque{grid-template-columns:1fr;gap:14px}
+  .hf-campeao,.hf-video{grid-column:auto}
+  /* no celular o escudo fica compacto para o vídeo continuar sendo o destaque */
+  .hf-campeao{width:min(164px,100%);justify-self:center}
+  .hf-campeao .hf-ribbon{padding:6px 8px;font-size:13px}
+  .hf-campeao figcaption{padding:4px 8px 10px}
+  .hf-campeao figcaption small{font-size:9px}
+  .hf-campeao figcaption b{font-size:17px}
+  .hf-campeao.vazio figcaption b{font-size:14px}
+  .hf-escudo{flex:none;aspect-ratio:1;min-height:0}
+  .hf-escudo img{inset:8px;width:calc(100% - 16px);height:calc(100% - 16px)}
+}
 
 /* cards dos premiados */
 .hf-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -86,7 +109,7 @@ body[data-page="hall"] .hf-palco{padding-top:clamp(120px,22vw,260px)}
 
 @media(max-width:1000px){.hf-cards{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:520px){.hf-cards{gap:12px}.hf-big b{font-size:32px}.hf-info{padding:0 6px}.hf-info h4,.hf-clube,.hf-traco{font-size:10px}.hf-ribbon{font-size:14px;letter-spacing:.08em}.hf-head-r{width:100%}}
-@media(prefers-reduced-motion:reduce){.hf-taca{animation:none}.hf-card{transition:none}}
+@media(prefers-reduced-motion:reduce){.hf-card{transition:none}}
 
 /* empate na liderança: nomes no lugar da foto (a área cresce para caber todos) */
 .hf-card.empate .hf-foto{aspect-ratio:auto;min-height:260px;flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}

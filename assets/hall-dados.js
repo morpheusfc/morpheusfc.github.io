@@ -12,7 +12,10 @@
                Vazio = aparece o fundo da página (assets/hall/fundo-pagina.jpg).
      trofeu  : imagem só da taça (PNG sem fundo, em assets/hall/). Vazio = vale a taça do fundo. Só aparece se não houver "fundo".
      link    : página do campeonato (campeonato.html?c=<id>)
-     campeao : { nome, foto } (foto = escudo/card do campeão, em assets/hall/; opcional)
+     campeao : { nome, foto } = quadro da esquerda, acima dos premiados. foto = imagem do escudo do campeão (arquivo em assets/hall/,
+               ou "escudos/nome.jpg" de assets/escudos/). Ideal 3:4 (ex.: 900x1200); a imagem aparece inteira. null = "Em disputa".
+     video   : quadro da direita (16:9). Link do YouTube, ou arquivo .mp4 em assets/hall/ (ex.: 1920x1080). Vazio = "Vídeo em breve".
+     capa    : imagem mostrada antes do play, quando o vídeo é arquivo (opcional, 16:9, em assets/hall/)
      premios : { artilheiro, garcom, mvp, goleiro }, cada um { psn, time, foto, parcial, stats }
        foto    : card/imagem do jogador (arquivo em assets/hall/ ou em assets/players/ com "players/nome.jpg"). Ideal 3:4 (ex.: 600x800).
        parcial : true = ainda é o líder atual, não o vencedor final (mostra "Líder atual")

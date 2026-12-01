@@ -52,7 +52,7 @@
   /* "nome - clube" na mesma linha (se não couber, o traço fica com o nome e o clube desce inteiro) */
   const comClube = (nome, time) => `${esc(nome)}${time ? `<span class="hf-traco">&nbsp;-</span> <span class="hf-clube">${esc(time)}</span>` : ""}`;
   const num = v => (v === undefined || v === null || v === "") ? "–" : String(v);
-  const imgSrc = f => /^https?:\/\//.test(f) ? f : /^players\//.test(f) ? `assets/${f}?v=${ASSET_V}` : media("hall", f);
+  const imgSrc = f => /^https?:\/\//.test(f) ? f : /^(players|escudos)\//.test(f) ? `assets/${f}?v=${ASSET_V}` : media("hall", f);
 
   /* Índice de eficiência do goleiro: defesas ÷ (defesas + gols sofridos) × 100 */
   const ieg = s => s && (s.def || 0) + (s.gs || 0) ? (s.def / (s.def + s.gs) * 100).toFixed(1).replace(".", ",") : null;
@@ -64,12 +64,30 @@
     { k: "goleiro", ico: "🧤", nome: "Melhor goleiro", big: s => [ieg(s) ? ieg(s) + "%" : "–", "de eficiência (IEG)"] }
   ];
 
-  const TROFEU = id => `<svg class="hf-taca" viewBox="0 0 120 140" role="img" aria-label="Taça">
-    <defs><linearGradient id="hg${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe7a6"/><stop offset=".5" stop-color="#e9b949"/><stop offset="1" stop-color="#a97a16"/></linearGradient></defs>
-    <path d="M30 14h60v34c0 22-13 38-30 42-17-4-30-20-30-42z" fill="url(#hg${id})"/>
-    <path d="M30 22H12c0 22 8 36 24 40M90 22h18c0 22-8 36-24 40" fill="none" stroke="url(#hg${id})" stroke-width="7" stroke-linecap="round"/>
-    <rect x="54" y="88" width="12" height="24" fill="url(#hg${id})"/><path d="M34 112h52l8 20H26z" fill="url(#hg${id})"/>
-    <path d="M60 30l5 10 11 1.5-8 7.5 2 11-10-5.500-10 5.500 2-11-8-7.500 11-1.500z" fill="#17120a" opacity=".28"/></svg>`;
+  /* escudo desenhado, usado enquanto a imagem do campeão não chega */
+  const BRASAO = `<svg viewBox="0 0 120 140" aria-hidden="true"><path d="M60 6l48 16v42c0 34-20 56-48 70C32 120 12 98 12 64V22z"/><text x="60" y="88" text-anchor="middle">?</text></svg>`;
+
+  /* quadro do campeão (esquerda): imagem do escudo + nome do time */
+  const campeaoHtml = (c, fim) => {
+    const q = c.campeao || {};
+    const arte = q.foto
+      ? `<img src="${esc(imgSrc(q.foto))}" alt="${esc(q.nome ? "Escudo do " + q.nome : "Escudo do campeão")}" loading="lazy" onerror="this.remove()">${BRASAO}`
+      : BRASAO;
+    return `<figure class="hf-campeao${q.nome ? "" : " vazio"}"><div class="hf-ribbon"><i>🏆</i>Campeão</div>
+      <div class="hf-escudo">${arte}</div>
+      <figcaption>${q.nome ? `<b>${esc(q.nome)}</b>` : `<small>${fim ? "Campeão" : "Em disputa"}</small><b>${fim ? "A definir" : "Quem levanta a taça?"}</b>`}</figcaption></figure>`;
+  };
+
+  /* quadro do vídeo (direita, 16:9): link do YouTube ou arquivo em assets/hall/ */
+  const youtubeId = v => (String(v).match(/(?:^youtube:|youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|live\/|embed\/))([\w-]{11})/) || [])[1];
+  const videoHtml = c => {
+    const v = c.video, titulo = esc("Vídeo da " + c.nome);
+    if (!v) return `<div class="hf-video vazio"><div><i aria-hidden="true">▶</i><b>Vídeo em breve</b></div></div>`;
+    const yt = youtubeId(v);
+    if (yt) return `<div class="hf-video"><iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0" title="${titulo}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+    /* sem capa, "#t=0.1" faz o celular mostrar o primeiro quadro em vez de um retângulo preto */
+    return `<div class="hf-video"><video src="${esc(imgSrc(v))}${c.capa ? "" : "#t=0.1"}" ${c.capa ? `poster="${esc(imgSrc(c.capa))}"` : ""} controls playsinline preload="metadata" aria-label="${titulo}"></video></div>`;
+  };
 
   const SILHUETA = `<svg viewBox="0 0 120 160" aria-hidden="true"><circle cx="60" cy="52" r="26"/><path d="M8 160c2-44 24-66 52-66s50 22 52 66z"/></svg>`;
 
@@ -101,16 +119,15 @@
   const salaHtml = (c, i) => {
     const fim = c.status === "encerrado";
     const fundo = c.fundo ? `<div class="hf-fundo" style="background-image:url('${esc(media("hall", c.fundo))}')" aria-hidden="true"></div>` : `<div class="hf-fundo padrao" aria-hidden="true"></div>`;
-    const taca = c.fundo ? `<div class="hf-vao" aria-hidden="true"></div>` : c.trofeu ? `<img class="hf-taca img" src="${esc(media("hall", c.trofeu))}" alt="Taça da ${esc(c.nome)}">` : TROFEU(i);
-    const campeao = c.campeao && c.campeao.nome
-      ? `<div class="hf-placa"><span>Campeão</span><b>${esc(c.campeao.nome)}</b></div>`
-      : `<div class="hf-placa vazio"><span>${fim ? "Campeão" : "Em disputa"}</span><b>${fim ? "A definir" : "Quem levanta a taça?"}</b></div>`;
+    /* espaço para a taça aparecer, só nas salas que têm imagem própria */
+    const taca = c.fundo ? `<div class="hf-vao" aria-hidden="true"></div>` : c.trofeu ? `<img class="hf-taca img" src="${esc(media("hall", c.trofeu))}" alt="Taça da ${esc(c.nome)}">` : "";
     const tipo = c.tipo === "brasileirao" ? "Brasileirão" : "Copa";
     return `<section class="hf-sala" id="${esc(c.id)}">${fundo}
       <div class="wrap">
         <header class="hf-head"><div><span class="hf-tag ${c.tipo}">${tipo}</span><h2>${esc(c.nome)}</h2>${(t => t ? `<p>${esc(t)}</p>` : "")([c.edicao, !fim && c.ate ? `Parciais até ${c.ate}` : ""].filter(Boolean).join(" · "))}</div>
           <div class="hf-head-r"><span class="hf-status ${fim ? "fim" : "live"}"><i></i>${fim ? "Encerrado" : "Em andamento"}</span>${c.link ? `<a class="btn btn-ghost btn-sm" href="${esc(c.link)}">Ver campeonato</a>` : ""}</div></header>
-        <div class="hf-palco">${taca}${campeao}</div>
+        ${taca ? `<div class="hf-palco">${taca}</div>` : ""}
+        <div class="hf-destaque">${campeaoHtml(c, fim)}${videoHtml(c)}</div>
         <div class="hf-cards">${CATS.map(cat => cardHtml(cat, (c.premios || {})[cat.k])).join("")}</div>
       </div></section>`;
   };
