@@ -81,6 +81,9 @@ const campeonatoDados = [
     fora:[{psn:"PEDROJUNQUE",g:0,a:0,m:0,pos:"F"},{psn:"rafaelcds-",g:0,a:0,m:0,pos:"F"},{psn:"NetoSport8708",g:0,a:0,m:0,pos:"G",def:0,gs:0},{psn:"bbtoken",g:0,a:0,m:0,pos:"D"},{psn:"Godoyy41",g:0,a:0,m:0,pos:"M"},{psn:"shamandoban",g:0,a:0,m:0,pos:"D"},{psn:"matheuschavao3",g:1,a:0,m:0,pos:"M"},{psn:"botelho_gabriel2",g:0,a:0,m:1,pos:"M"},{psn:"cunhaarthur",g:0,a:0,m:0,pos:"D"},{psn:"Cabo_Santos-",g:0,a:0,m:0,pos:"M"},{psn:"FabricioNeutroo",g:0,a:0,m:0,pos:"M"}]}}
 ];
 
+/* Clubes que desistiram do campeonato de pontos corridos (Brasileirão): aparece "(WO)" em verde ao lado do nome nos confrontos. Use o nome como está no painel. */
+const campeonatoWO = ["Falsos Cubatão", "TSIIX ESPORTS", "DESPORTIVO EC"];
+
 /* Escudos originais dos clubes (arquivos em assets/escudos/, 320 x 320). Use o nome do time como está no painel.
    Time que não está nesta lista continua com o escudo de iniciais. */
 const campeonatoEscudos = {

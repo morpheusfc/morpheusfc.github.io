@@ -176,8 +176,11 @@ async function carregaCampeonato() {
     return { rotulo: String(x) };
   }
   const nome = s => s.nome || s.rotulo;
-  const lado = (s, cls = "") => s.nome
-    ? `<span class="cp-team ${cls}">${escudo(s)}<b>${esc(s.nome)}</b></span>`
+  /* clubes que desistiram (campeonatoWO, em campeonato-dados.js): só nos pontos corridos, mostram "(WO)" em verde ao lado do nome nos confrontos */
+  const WO = new Set((typeof campeonatoWO !== "undefined" ? campeonatoWO : []).map(chaveEscudo));
+  const ehWO = s => PONTOS && !!s.nome && WO.has(chaveEscudo(s.nome));
+  const lado = (s, cls = "", wo = false) => s.nome
+    ? `<span class="cp-team ${cls}">${escudo(s)}<b>${esc(s.nome)}</b>${wo ? `<span class="cp-wo" title="Desistiu do campeonato (W.O.)">(WO)</span>` : ""}</span>`
     : `<span class="cp-team tbd ${cls}"><span class="cp-shield tbd">?</span><b>${esc(s.rotulo)}</b></span>`;
 
   /* mata-mata: na ordem das fases, para os vencedores já estarem definidos quando a fase seguinte for resolvida */
@@ -268,7 +271,7 @@ async function carregaCampeonato() {
 
   const jogoRow = j => { const c = slot(j.casa, j.fase), f = slot(j.fora, j.fase), p = jogou(j);
     return `<div class="cp-match ${p ? "done" : ""}"><div class="cp-when"><b>${quando(j.data)}</b><span>${j.grupo ? (PONTOS ? `${j.rodada}ª rodada` : `Grupo ${j.grupo} · ${j.rodada}ª rodada`) : FASES[j.fase]}</span></div>
-      <div class="cp-vs">${lado(c, "home")}<span class="cp-score">${p ? `<em>${j.gc}</em><i>x</i><em>${j.gf}</em>` : "<i>vs</i>"}</span>${lado(f, "away")}</div></div>`; };
+      <div class="cp-vs">${lado(c, "home", ehWO(c))}<span class="cp-score">${p ? `<em>${j.gc}</em><i>x</i><em>${j.gf}</em>` : "<i>vs</i>"}</span>${lado(f, "away", ehWO(f))}</div></div>`; };
   /* abre na fase em andamento: a primeira que ainda tem jogo por disputar (ou a final) */
   const rodadasLista = PONTOS ? [...new Set(C.jogos.map(j => j.rodada))].sort((a, b) => a - b) : [];
   const faseAtual = PONTOS ? (rodadasLista.find(r => C.jogos.some(j => j.rodada === r && !jogou(j))) || rodadasLista[rodadasLista.length - 1] || 1) : ["grupos", ...fases].find(f => C.jogos.some(j => j.fase === f && !jogou(j))) || "final";

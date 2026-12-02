@@ -50,6 +50,7 @@
 .cp-team{display:inline-flex;align-items:center;gap:9px;min-width:0}
 .cp-team b{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cp-team.tbd b{color:var(--muted);font-weight:500}
+.cp-wo{color:var(--win);font-weight:700;font-size:12px;letter-spacing:.04em;white-space:nowrap;flex:none}
 .cp-teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
 .cp-tcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:grid;gap:12px;justify-items:start;transition:.2s}
 .cp-tcard:hover{transform:translateY(-4px);border-color:var(--gold)}
