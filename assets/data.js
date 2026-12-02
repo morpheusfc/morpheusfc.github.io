@@ -1,5 +1,5 @@
-/* Fonte dos dados: Pro Clubs Tracker (clube 37568, FC 27). Reserva: ProClubsHead, comentado mais abaixo (config). Última atualização: 01/12/2026. */
-const club = {w:164,d:37,l:130,gf:804,ga:703,games:331,sr:1928};
+/* Fonte dos dados: Pro Clubs Tracker (clube 37568, FC 27). Reserva: ProClubsHead, comentado mais abaixo (config). Última atualização: 02/12/2026. */
+const club = {w:168,d:38,l:131,gf:820,ga:708,games:337,sr:1989};
 /* psn: ID do jogador no PlayStation. Vazio = ainda não informado. p vazio = sem posição (nunca jogou).
    img: nome do arquivo da foto dentro de assets/players/ (ex.: img:"habutre.jpg"). Sem img = silhueta padrão. Ideal: retrato vertical, ~400x480.
    aka: nomes ANTIGOS do jogador (ex.: aka:["Kakashi"]). Quando alguém troca de nome no jogo, o nome novo vira o "n" e o antigo vai para cá:
@@ -7,14 +7,14 @@ const club = {w:164,d:37,l:130,gf:804,ga:703,games:331,sr:1928};
 /* Jogadores entre comentários (linhas começando com barra e asterisco) saíram do time ou não jogam há dias: ficam fora do site. Para voltar, tire o comentário da linha. A atualização com o tracker não os traz de volta. */
 const players = [
   /*{n:"Leo",p:"ST",o:81,j:235,g:50,a:36,m:5,psn:"LEOzin117",img:"leo.jpeg",aka:[]},*/
-  {n:"Habutre",p:"ST",o:87,j:283,g:181,a:125,m:30,psn:"Habutrers",img:"Habutre.jpeg",aka:[]},
+  {n:"Habutre",p:"ST",o:87,j:289,g:186,a:127,m:30,psn:"Habutrers",img:"Habutre.jpeg",aka:[]},
   {n:"Beiça",p:"ST",o:85,j:271,g:261,a:127,m:36,psn:"Beica97",img:"will.jpg",aka:["Bll4ck"]},
-  {n:"Vibox Beats",p:"CM",o:82,j:202,g:21,a:26,m:31,psn:"ViboxBeats",img:"vibox.jpeg",aka:[]},
+  {n:"Vibox Beats",p:"CM",o:82,j:207,g:21,a:27,m:32,psn:"ViboxBeats",img:"vibox.jpeg",aka:[]},
   /*{n:"dtb",p:"ST",o:82,j:76,g:42,a:23,m:6,psn:"dtb_mvp",img:"dtb_mvp.jpg",aka:[]},*/
-  {n:"TIAO",p:"CB",o:86,j:115,g:5,a:8,m:3,psn:"Trclokko_01",img:"trclokko_01.jpg",aka:[]},
+  {n:"TIAO",p:"CB",o:85,j:120,g:6,a:8,m:3,psn:"Trclokko_01",img:"trclokko_01.jpg",aka:[]},
   /*{n:"LZ",p:"CB",o:85,j:68,g:4,a:2,m:6,psn:"LuizzCrazy",img:"luiz.jpeg",aka:[]},*/
-  {n:"Saul",p:"CM",o:85,j:184,g:57,a:111,m:5,psn:"alice_farias09",img:"saul.jpeg",aka:[]},
-  {n:"Pastor",p:"CB",o:87,j:170,g:29,a:21,m:14,psn:"Maneel444",img:"pastor.jpeg",aka:[]},
+  {n:"Saul",p:"CM",o:85,j:190,g:58,a:117,m:6,psn:"alice_farias09",img:"saul.jpeg",aka:[]},
+  {n:"Pastor",p:"CB",o:88,j:176,g:29,a:21,m:14,psn:"Maneel444",img:"pastor.jpeg",aka:[]},
   /*{n:"Kakashi",p:"CM",o:84,j:50,g:10,a:28,m:5,psn:"italo121rds",aka:[]},*/
   {n:"G. Arrascaeta",p:"CB",o:85,j:58,g:20,a:46,m:10,psn:"King_Arthur_atbs",img:"Arthur.jpg",aka:[]},
   /*{n:"Gabriel",p:"ST",o:85,j:3,g:2,a:1,m:0,psn:"GabrielGoulartXx",aka:[]},*/
@@ -38,21 +38,22 @@ const players = [
   {n:"Top Road",p:"CM",o:84,j:13,g:2,a:7,m:0,psn:"ArcoffH",img:"ArcoffH.jpg",aka:[]},
   /*{n:"Bruxa",p:"ST",o:82,j:5,g:2,a:1,m:0,psn:"KALLEN_COUTINHO",aka:[]},*/
   /*{n:"Rukawa",p:"CM",o:78,j:2,g:0,a:0,m:0,psn:"oiRukawa",aka:[]},*/
-  {n:"Landão",p:"CB",o:84,j:53,g:2,a:7,m:2,psn:"Landao_da_massa",img:"Landao.jpg",aka:[]},
+  {n:"Landão",p:"CB",o:84,j:57,g:2,a:8,m:2,psn:"Landao_da_massa",img:"Landao.jpg",aka:[]},
   /*{n:"J H O W",p:"CB",o:80,j:5,g:1,a:0,m:0,psn:"X_Jhoow",aka:[]},*/
   /*{n:"t. Jefrey",p:"CM",o:78,j:3,g:0,a:1,m:0,psn:"Farelooso",aka:[]},*/
   /*{n:"Magrão",p:"CM",o:83,j:15,g:2,a:3,m:1,psn:"MagraoJojelito84",img:"magrao.jpg",aka:[]},*/
   {n:"H4ppyGui",p:"CM",o:80,j:10,g:1,a:1,m:5,psn:"H4ppyGui",img:"gui.jpg",aka:[]},
-  {n:"Diegomengo0313",p:"CM",o:82,j:12,g:0,a:0,m:2,psn:"Diegomengo0313",img:"diego.jpg",aka:[]},
+  {n:"Diegomengo0313",p:"CM",o:82,j:16,g:0,a:0,m:2,psn:"Diegomengo0313",img:"diego.jpg",aka:[]},
   {n:"daniloqc84",p:"CM",o:78,j:10,g:3,a:4,m:1,psn:"daniloqc84",img:"dan.jpg",aka:[]},
   /*{n:"TonBPC",p:"ST",o:80,j:5,g:0,a:0,m:0,psn:"TonBPC",aka:[]},*/
   {n:"PeuIvo27",p:"CM",o:81,j:3,g:0,a:0,m:1,psn:"PeuIvo27",img:"peu.jpg",aka:[]},
   {n:"MicheLs_32",p:"CB",o:86,j:2,g:0,a:0,m:0,psn:"MicheLs_32",img:"michel.jpg",aka:[]},
-  {n:"igorferreiragc",p:"CB",o:84,j:9,g:2,a:2,m:0,psn:"igorferreiragc",img:"igor.jpg",aka:[]},
+  {n:"igorferreiragc",p:"CB",o:84,j:15,g:5,a:2,m:0,psn:"igorferreiragc",img:"igor.jpg",aka:[]},
   {n:"Panka1791",p:"ST",o:77,j:17,g:2,a:6,m:1,psn:"Panka1791",img:"panka.jpg",aka:[]},
   {n:"Pettmant",p:"GK",o:91,j:13,g:1,a:0,m:0,psn:"Pettmant",img:"pett.jpg",aka:[]},
-  {n:"Gremista l7l",p:"ST",o:82,j:4,g:5,a:2,m:1,psn:"Gremista l7l",aka:[]},
+  {n:"Gremista l7l",p:"ST",o:83,j:10,g:10,a:6,m:3,psn:"Gremista l7l",aka:[]},
   {n:"coelho_everton",p:"ST",o:81,j:3,g:0,a:2,m:1,psn:"coelho_everton",aka:[]},
+  {n:"-GuuhM1T0",p:"CB",o:84,j:5,g:0,a:0,m:0,psn:"-GuuhM1T0",aka:[]},
   /*{n:"R. Dotti",p:"CM",o:74,j:9,g:1,a:6,m:1,psn:"Dottizao",aka:[]},*/
   /*{n:"Qrooz",p:"CM",o:82,j:18,g:1,a:3,m:0,psn:"rodrigobqueiroz",aka:[]},*/
   /*{n:"RyanFelix055",p:"",o:0,j:0,g:0,a:0,m:0,psn:"RyanFelix055",aka:[]},*/
