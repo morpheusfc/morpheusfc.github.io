@@ -78,7 +78,11 @@ const campeonatoDados = [
   {fase:"grupos", casa:"Manja Chester", fora:"Giuseppe Camole", gc:1, gf:1, hora:"2026-11-30T23:11",
    stats:{
     casa:[{psn:"PVENANCIO12",g:0,a:0,m:0,pos:"D"},{psn:"GAZINHO GAMER",g:0,a:0,m:0,pos:"M"},{psn:"x-baladegoma89br",g:0,a:0,m:0,pos:"M"},{psn:"Lula_Garcia90",g:0,a:0,m:0,pos:"D"},{psn:"m1245ates",g:0,a:0,m:0,pos:"G",def:0,gs:0},{psn:"Netimff",g:0,a:0,m:0,pos:"D"},{psn:"Marquinhos056",g:0,a:0,m:0,pos:"M"},{psn:"robson_quadroos",g:0,a:0,m:0,pos:"F"},{psn:"DavidMedeiros_04",g:0,a:0,m:0,pos:"M"},{psn:"Guizinn2355",g:0,a:0,m:0,pos:"M"},{psn:"Joao_silva004",g:1,a:0,m:0,pos:"F"}],
-    fora:[{psn:"PEDROJUNQUE",g:0,a:0,m:0,pos:"F"},{psn:"rafaelcds-",g:0,a:0,m:0,pos:"F"},{psn:"NetoSport8708",g:0,a:0,m:0,pos:"G",def:0,gs:0},{psn:"bbtoken",g:0,a:0,m:0,pos:"D"},{psn:"Godoyy41",g:0,a:0,m:0,pos:"M"},{psn:"shamandoban",g:0,a:0,m:0,pos:"D"},{psn:"matheuschavao3",g:1,a:0,m:0,pos:"M"},{psn:"botelho_gabriel2",g:0,a:0,m:1,pos:"M"},{psn:"cunhaarthur",g:0,a:0,m:0,pos:"D"},{psn:"Cabo_Santos-",g:0,a:0,m:0,pos:"M"},{psn:"FabricioNeutroo",g:0,a:0,m:0,pos:"M"}]}}
+    fora:[{psn:"PEDROJUNQUE",g:0,a:0,m:0,pos:"F"},{psn:"rafaelcds-",g:0,a:0,m:0,pos:"F"},{psn:"NetoSport8708",g:0,a:0,m:0,pos:"G",def:0,gs:0},{psn:"bbtoken",g:0,a:0,m:0,pos:"D"},{psn:"Godoyy41",g:0,a:0,m:0,pos:"M"},{psn:"shamandoban",g:0,a:0,m:0,pos:"D"},{psn:"matheuschavao3",g:1,a:0,m:0,pos:"M"},{psn:"botelho_gabriel2",g:0,a:0,m:1,pos:"M"},{psn:"cunhaarthur",g:0,a:0,m:0,pos:"D"},{psn:"Cabo_Santos-",g:0,a:0,m:0,pos:"M"},{psn:"FabricioNeutroo",g:0,a:0,m:0,pos:"M"}]}},
+  {fase:"grupos", casa:"Morpheus FC", fora:"ASCENCION FC", gc:0, gf:2, hora:"2026-12-02T21:30",
+   stats:{
+    casa:[{psn:"ViboxBeats",g:0,a:0,m:0,pos:"M"},{psn:"Beica97",g:0,a:0,m:0,pos:"F"},{psn:"Maneel444",g:0,a:0,m:0,pos:"D"},{psn:"Habutrers",g:0,a:0,m:0,pos:"F"},{psn:"alice_farias09",g:0,a:0,m:0,pos:"M"},{psn:"Panka1791",g:0,a:0,m:0,pos:"M"}],
+    fora:[{psn:"B_I_E_L_27",g:0,a:0,m:0,pos:"M"},{psn:"Rock_Callboaa",g:0,a:1,m:0,pos:"M"},{psn:"ghFelipegh",g:1,a:0,m:0,pos:"F"},{psn:"iTz_iRaFFaTx",g:0,a:0,m:0,pos:"F"},{psn:"BR_BRANQUINHO77",g:0,a:0,m:0,pos:"D"},{psn:"MagoSeven",g:1,a:0,m:0,pos:"F"},{psn:"Failli89",g:0,a:1,m:1,pos:"D"},{psn:"gb21_ffc",g:0,a:0,m:0,pos:"M"}]}}
 ];
 
 /* Clubes que desistiram do campeonato de pontos corridos (Brasileirão): aparece "(WO)" em verde ao lado do nome nos confrontos. Use o nome como está no painel. */
