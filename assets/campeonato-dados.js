@@ -82,7 +82,11 @@ const campeonatoDados = [
   {fase:"grupos", casa:"Morpheus FC", fora:"ASCENCION FC", gc:0, gf:2, hora:"2026-12-02T21:30",
    stats:{
     casa:[{psn:"ViboxBeats",g:0,a:0,m:0,pos:"M"},{psn:"Beica97",g:0,a:0,m:0,pos:"F"},{psn:"Maneel444",g:0,a:0,m:0,pos:"D"},{psn:"Habutrers",g:0,a:0,m:0,pos:"F"},{psn:"alice_farias09",g:0,a:0,m:0,pos:"M"},{psn:"Panka1791",g:0,a:0,m:0,pos:"M"}],
-    fora:[{psn:"B_I_E_L_27",g:0,a:0,m:0,pos:"M"},{psn:"Rock_Callboaa",g:0,a:1,m:0,pos:"M"},{psn:"ghFelipegh",g:1,a:0,m:0,pos:"F"},{psn:"iTz_iRaFFaTx",g:0,a:0,m:0,pos:"F"},{psn:"BR_BRANQUINHO77",g:0,a:0,m:0,pos:"D"},{psn:"MagoSeven",g:1,a:0,m:0,pos:"F"},{psn:"Failli89",g:0,a:1,m:1,pos:"D"},{psn:"gb21_ffc",g:0,a:0,m:0,pos:"M"}]}}
+    fora:[{psn:"B_I_E_L_27",g:0,a:0,m:0,pos:"M"},{psn:"Rock_Callboaa",g:0,a:1,m:0,pos:"M"},{psn:"ghFelipegh",g:1,a:0,m:0,pos:"F"},{psn:"iTz_iRaFFaTx",g:0,a:0,m:0,pos:"F"},{psn:"BR_BRANQUINHO77",g:0,a:0,m:0,pos:"D"},{psn:"MagoSeven",g:1,a:0,m:0,pos:"F"},{psn:"Failli89",g:0,a:1,m:1,pos:"D"},{psn:"gb21_ffc",g:0,a:0,m:0,pos:"M"}]}},
+  {fase:"grupos", casa:"FURIACG", fora:"ASCENCION FC", gc:3, gf:0, hora:"2026-12-02T21:58",
+   stats:{
+    casa:[{psn:"DuduSR04C",g:0,a:0,m:0,pos:"D"},{psn:"PEGUEISUATIA_OFF",g:0,a:1,m:0,pos:"M"},{psn:"cauanpro20",g:0,a:0,m:0,pos:"M"},{psn:"Mito_L2_sola",g:2,a:1,m:1,pos:"F"},{psn:"KL_CRVG7",g:0,a:0,m:0,pos:"D"},{psn:"knsrj",g:0,a:0,m:0,pos:"M"},{psn:"jordida33",g:0,a:0,m:0,pos:"D"},{psn:"FoxDyballa",g:0,a:0,m:0,pos:"M"},{psn:"bielzzin7x3164",g:1,a:0,m:0,pos:"F"},{psn:"Marzinroth12",g:0,a:0,m:0,pos:"G",def:2,gs:0},{psn:"deivyd_dvd",g:0,a:1,m:0,pos:"M"}],
+    fora:[{psn:"B_I_E_L_27",g:0,a:0,m:0,pos:"M"},{psn:"Rock_Callboaa",g:0,a:0,m:0,pos:"M"},{psn:"ghFelipegh",g:0,a:0,m:0,pos:"F"},{psn:"iTz_iRaFFaTx",g:0,a:0,m:0,pos:"F"},{psn:"BR_BRANQUINHO77",g:0,a:0,m:0,pos:"D"},{psn:"MagoSeven",g:0,a:0,m:0,pos:"F"},{psn:"Failli89",g:0,a:0,m:0,pos:"D"}]}}
 ];
 
 /* Clubes que desistiram do campeonato de pontos corridos (Brasileirão): aparece "(WO)" em verde ao lado do nome nos confrontos. Use o nome como está no painel. */
