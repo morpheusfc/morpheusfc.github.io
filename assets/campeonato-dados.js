@@ -90,7 +90,7 @@ const campeonatoDados = [
   {fase:"grupos", casa:"FURIACG", fora:"Matrix FC", gc:1, gf:2, hora:"2026-12-04T22:21",
    stats:{
     casa:[{psn:"JoaoAmoeba39",g:0,a:0,m:0,pos:"M"},{psn:"PEGUEISUATIA_OFF",g:0,a:0,m:0,pos:"M"},{psn:"manjubiinha17",g:0,a:0,m:0,pos:"D"},{psn:"knsrj",g:0,a:0,m:0,pos:"D"},{psn:"Pvcrvg22",g:0,a:1,m:0,pos:"M"},{psn:"bielzzin7x3164",g:1,a:0,m:0,pos:"F"},{psn:"Marzinroth12",g:0,a:0,m:0,pos:"D"},{psn:"matheusdark545",g:0,a:0,m:0,pos:"F"},{psn:"yKevinn10",g:0,a:0,m:0,pos:"M"},{psn:"xandyborges2014",g:0,a:0,m:0,pos:"G",def:4,gs:2},{psn:"deivyd_dvd",g:0,a:0,m:0,pos:"M"}],
-    fora:[{psn:"jvictor1254",g:0,a:0,m:0,pos:"M"},{psn:"LHAndrade10",g:0,a:1,m:1,pos:"M"},{psn:"rodrigobqueiroz",g:0,a:0,m:0,pos:"M"},{psn:"Pedrim_el_mago",g:1,a:1,m:0,pos:"F"},{psn:"KALLEN_COUTINHO",g:0,a:0,m:0,pos:"F"},{psn:"The_White-DDD011",g:0,a:0,m:0,pos:"D"},{psn:"King_Arthur_atbs",g:0,a:0,m:0,pos:"M"},{psn:"dtb_mvp",g:0,a:0,m:0,pos:"D"},{psn:"pipovini",g:0,a:0,m:0,pos:"D"}]}}
+    fora:[{psn:"jvictor1254",g:0,a:0,m:0,pos:"M"},{psn:"LHAndrade10",g:0,a:1,m:1,pos:"M"},{psn:"rodrigobqueiroz",g:0,a:0,m:0,pos:"M"},{psn:"Pedrim_el_mago",g:2,a:1,m:0,pos:"F"},{psn:"KALLEN_COUTINHO",g:0,a:0,m:0,pos:"F"},{psn:"The_White-DDD011",g:0,a:0,m:0,pos:"D"},{psn:"King_Arthur_atbs",g:0,a:0,m:0,pos:"M"},{psn:"dtb_mvp",g:0,a:0,m:0,pos:"D"},{psn:"pipovini",g:0,a:0,m:0,pos:"D"}]}}
 ];
 
 /* Clubes que desistiram do campeonato de pontos corridos (Brasileirão): aparece "(WO)" em verde ao lado do nome nos confrontos. Use o nome como está no painel. */
