@@ -98,7 +98,7 @@ const campeonatoDados = [
 ];
 
 /* Clubes que desistiram do campeonato de pontos corridos (Brasileirão): aparece "(WO)" em verde ao lado do nome nos confrontos. Use o nome como está no painel. */
-const campeonatoWO = ["Falsos Cubatão", "TSIIX ESPORTS", "DESPORTIVO EC", "FerroVelho", "Manja Chester"];
+const campeonatoWO = ["Falsos Cubatão", "TSIIX ESPORTS", "DESPORTIVO EC", "FerroVelho", "Manja Chester", "União XI"];
 
 /* Escudos originais dos clubes (arquivos em assets/escudos/, 320 x 320). Use o nome do time como está no painel.
    Time que não está nesta lista continua com o escudo de iniciais. */
