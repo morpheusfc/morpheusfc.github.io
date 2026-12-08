@@ -54,7 +54,7 @@ const players = [
   {n:"Gremista l7l",p:"ST",o:83,j:10,g:10,a:6,m:3,psn:"Gremista l7l",aka:[]},
   {n:"coelho_everton",p:"ST",o:81,j:3,g:0,a:2,m:1,psn:"coelho_everton",aka:[]},
   {n:"-GuuhM1T0",p:"CB",o:84,j:7,g:0,a:0,m:0,psn:"-GuuhM1T0",aka:[]},
-  {n:"NEGOOney444",p:"CB",o:88,j:28,g:2,a:0,m:4,psn:"NEGOOney444",aka:[]},
+  /*{n:"NEGOOney444",p:"CB",o:88,j:28,g:2,a:0,m:4,psn:"NEGOOney444",aka:[]},*/
   {n:"tsvgamer",p:"CM",o:81,j:4,g:1,a:2,m:0,psn:"tsvgamer",aka:[]},
   {n:"KALLEN_COUTINHO",p:"ST",o:86,j:11,g:13,a:3,m:1,psn:"KALLEN_COUTINHO",aka:[]},
   {n:"LHAndrade10",p:"CM",o:81,j:6,g:0,a:0,m:1,psn:"LHAndrade10",aka:[]},
