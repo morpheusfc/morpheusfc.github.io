@@ -11,7 +11,7 @@ const players = [
   {n:"Beiça",p:"ST",o:87,j:291,g:278,a:140,m:39,psn:"Beica97",img:"will.jpg",aka:["Bll4ck"]},
   {n:"Vibox Beats",p:"CM",o:86,j:237,g:30,a:29,m:35,psn:"ViboxBeats",img:"vibox.jpeg",aka:[]},
   /*{n:"dtb",p:"ST",o:82,j:76,g:42,a:23,m:6,psn:"dtb_mvp",img:"dtb_mvp.jpg",aka:[]},*/
-  {n:"TIAO",p:"CB",o:85,j:135,g:13,a:10,m:4,psn:"Trclokko_01",img:"trclokko_01.jpg",aka:[]},
+  /*{n:"TIAO",p:"CB",o:85,j:135,g:13,a:10,m:4,psn:"Trclokko_01",img:"trclokko_01.jpg",aka:[]},*/
   /*{n:"LZ",p:"CB",o:85,j:68,g:4,a:2,m:6,psn:"LuizzCrazy",img:"luiz.jpeg",aka:[]},*/
   {n:"Saul",p:"CM",o:86,j:207,g:65,a:128,m:7,psn:"alice_farias09",img:"saul.jpeg",aka:[]},
   {n:"Pastor",p:"CB",o:86,j:189,g:34,a:26,m:16,psn:"Maneel444",img:"pastor.jpeg",aka:[]},
