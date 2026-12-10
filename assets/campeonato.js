@@ -351,9 +351,9 @@ async function carregaCampeonato() {
     <div class="cp-prize-grid">
       ${C.fotos && C.fotos.card ? `<div class="cp-cardimg"><img src="${esc(media("bg", C.fotos.card))}" alt="Card do campeão"></div>` : `<div class="cp-champcard">
         <div class="cp-cc-top"><span>${esc(C.nome)} · ${esc(C.edicao)}</span><b>Campeão</b></div>
-        ${TROFEU}${escudo(exemplo, "xl")}<h3>${campeao ? esc(campeao.nome) : "O seu clube aqui"}</h3>
-        <p>${campeao ? "Campeão da edição" : "Exemplo do card que o campeão recebe"}</p>
-        <div class="cp-cc-stats"><div><b>${regT(exemplo).v}</b><span>vitórias</span></div><div><b>${regT(exemplo).gp}</b><span>gols</span></div><div><b>1º</b><span>lugar</span></div></div>
+        ${TROFEU}${campeao ? escudo(exemplo, "xl") : ""}<h3>${campeao ? esc(campeao.nome) : "O seu clube aqui"}</h3>
+        ${campeao ? `<p>Campeão da edição</p>` : ""}
+        ${campeao ? `<div class="cp-cc-stats"><div><b>${regT(exemplo).v}</b><span>vitórias</span></div><div><b>${regT(exemplo).gp}</b><span>gols</span></div><div><b>1º</b><span>lugar</span></div></div>` : ""}
       </div>`}
       <div class="cp-prizes">${C.premios.map(([i, t, d]) => `<div class="cp-prize"><span>${i}</span><div><b>${esc(t)}</b><small>${esc(d)}</small>${ganhadorHtml(t)}</div></div>`).join("")}</div>
     </div>
