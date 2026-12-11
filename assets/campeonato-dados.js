@@ -94,7 +94,15 @@ const campeonatoDados = [
   {fase:"grupos", casa:"ASCENCION FC", fora:"Matrix FC", gc:0, gf:5, hora:"2026-12-07T22:11",
    stats:{
     casa:[{psn:"Rock_Callboaa",g:0,a:0,m:0,pos:"M"},{psn:"BR_BRANQUINHO77",g:0,a:0,m:0,pos:"D"},{psn:"RafaelFactum10",g:0,a:0,m:0,pos:"M"},{psn:"MagoSeven",g:0,a:0,m:0,pos:"F"},{psn:"AraujoRei11",g:0,a:0,m:0,pos:"F"},{psn:"Failli89",g:0,a:0,m:0,pos:"D"}],
-    fora:[{psn:"jvictor1254",g:0,a:0,m:0,pos:"M"},{psn:"Dottizao",g:0,a:0,m:0,pos:"D"},{psn:"rodrigobqueiroz",g:0,a:0,m:0,pos:"M"},{psn:"ph_g97",g:1,a:0,m:0,pos:"F"},{psn:"bombasportmix",g:0,a:0,m:0,pos:"D"},{psn:"Pedrim_el_mago",g:3,a:1,m:0,pos:"F"},{psn:"The_White-DDD011",g:0,a:1,m:1,pos:"M"},{psn:"King_Arthur_atbs",g:0,a:3,m:0,pos:"M"},{psn:"dtb_mvp",g:0,a:0,m:0,pos:"D"},{psn:"smokefxz",g:1,a:0,m:0,pos:"M"}]}}
+    fora:[{psn:"jvictor1254",g:0,a:0,m:0,pos:"M"},{psn:"Dottizao",g:0,a:0,m:0,pos:"D"},{psn:"rodrigobqueiroz",g:0,a:0,m:0,pos:"M"},{psn:"ph_g97",g:1,a:0,m:0,pos:"F"},{psn:"bombasportmix",g:0,a:0,m:0,pos:"D"},{psn:"Pedrim_el_mago",g:3,a:1,m:0,pos:"F"},{psn:"The_White-DDD011",g:0,a:1,m:1,pos:"M"},{psn:"King_Arthur_atbs",g:0,a:3,m:0,pos:"M"},{psn:"dtb_mvp",g:0,a:0,m:0,pos:"D"},{psn:"smokefxz",g:1,a:0,m:0,pos:"M"}]}},
+  {fase:"grupos", casa:"Giuseppe Camole", fora:"Club União", gc:1, gf:0, hora:"2026-12-10T22:08",
+   stats:{
+    casa:[{psn:"rafaelcds-",g:1,a:0,m:0,pos:"F"},{psn:"Vinirobis",g:0,a:0,m:0,pos:"F"},{psn:"NetoSport8708",g:0,a:0,m:0,pos:"G",def:1,gs:0},{psn:"jotaGIGA",g:0,a:0,m:0,pos:"M"},{psn:"bbtoken",g:0,a:0,m:0,pos:"D"},{psn:"Godoyy41",g:0,a:0,m:0,pos:"M"},{psn:"matheuschavao3",g:0,a:0,m:0,pos:"M"},{psn:"Cabo_Santos-",g:0,a:0,m:0,pos:"M"},{psn:"FabricioNeutroo",g:0,a:0,m:0,pos:"M"}],
+    fora:[{psn:"DaSilva019",g:0,a:0,m:0,pos:"F"},{psn:"CABOCLO DOI",g:0,a:0,m:0,pos:"M"},{psn:"van-_-wilker",g:0,a:0,m:0,pos:"M"},{psn:"Enthsz",g:0,a:0,m:0,pos:"D"},{psn:"banzin_VH",g:0,a:0,m:0,pos:"M"},{psn:"CarlsEd12",g:0,a:0,m:0,pos:"G",def:3,gs:1},{psn:"NielyMorales",g:0,a:0,m:0,pos:"F"},{psn:"Renildo_santos",g:0,a:0,m:0,pos:"M"},{psn:"Wallasmorais94",g:0,a:0,m:0,pos:"D"},{psn:"Dnzin2003",g:0,a:0,m:0,pos:"D"},{psn:"Vitinhx77",g:0,a:0,m:1,pos:"M"}]}},
+  {fase:"grupos", casa:"Giuseppe Camole", fora:"FURIACG", gc:3, gf:1, hora:"2026-12-10T23:35",
+   stats:{
+    casa:[{psn:"rafaelcds-",g:1,a:0,m:0,pos:"F"},{psn:"Vinirobis",g:0,a:0,m:0,pos:"F"},{psn:"NetoSport8708",g:0,a:0,m:0,pos:"G",def:2,gs:1},{psn:"jotaGIGA",g:0,a:0,m:0,pos:"M"},{psn:"bbtoken",g:0,a:2,m:0,pos:"D"},{psn:"Godoyy41",g:0,a:0,m:0,pos:"M"},{psn:"shamandoban",g:0,a:0,m:0,pos:"D"},{psn:"matheuschavao3",g:0,a:0,m:0,pos:"M"},{psn:"Cabo_Santos-",g:0,a:1,m:1,pos:"M"},{psn:"FabricioNeutroo",g:1,a:0,m:0,pos:"M"}],
+    fora:[{psn:"JoaoAmoeba39",g:0,a:0,m:0,pos:"M"},{psn:"PEGUEISUATIA_OFF",g:0,a:0,m:0,pos:"M"},{psn:"Mito_L2_sola",g:0,a:0,m:0,pos:"F"},{psn:"lgbzitol",g:0,a:0,m:0,pos:"M"},{psn:"KL_CRVG7",g:0,a:0,m:0,pos:"D"},{psn:"knsrj",g:0,a:0,m:0,pos:"M"},{psn:"Pvcrvg22",g:0,a:0,m:0,pos:"M"},{psn:"bielzzin7x3164",g:0,a:0,m:0,pos:"F"},{psn:"Marzinroth12",g:0,a:0,m:0,pos:"D"},{psn:"ticozin7",g:0,a:0,m:0,pos:"D"},{psn:"xandyborges2014",g:0,a:0,m:0,pos:"G",def:2,gs:3}]}}
 ];
 
 /* Clubes que desistiram do campeonato de pontos corridos (Brasileirão): aparece "(WO)" em verde ao lado do nome nos confrontos. Use o nome como está no painel. */
