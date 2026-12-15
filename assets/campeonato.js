@@ -124,8 +124,8 @@ async function carregaCampeonato() {
   const norm = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
   const dados = typeof campeonatoDados !== "undefined" && !C.demo ? campeonatoDados : [];
   const usados = new Set();
-  const aplica = (j, nc, nf) => {
-    const i = dados.findIndex((d, k) => !usados.has(k) && (d.fase || "grupos") === j.fase && ((norm(d.casa) === nc && norm(d.fora) === nf) || (norm(d.casa) === nf && norm(d.fora) === nc)));
+  const aplica = (j, nc, nf, soMando) => {
+    const i = dados.findIndex((d, k) => !usados.has(k) && (d.fase || "grupos") === j.fase && ((norm(d.casa) === nc && norm(d.fora) === nf) || (!soMando && norm(d.casa) === nf && norm(d.fora) === nc)));
     if (i < 0) return;
     usados.add(i);
     const d = dados[i], inv = norm(d.casa) !== nc;
@@ -133,7 +133,10 @@ async function carregaCampeonato() {
     if (!j.stats && d.stats) j.stats = inv ? { casa: d.stats.fora || [], fora: d.stats.casa || [] } : d.stats;
     if (!j.data && d.hora) j.data = d.hora;
   };
-  C.jogos.filter(j => j.fase === "grupos").forEach(j => { if (byId[j.casa] && byId[j.fora]) aplica(j, norm(byId[j.casa].nome), norm(byId[j.fora].nome)); });
+  /* primeiro casa pelo mando (ida e volta são jogos diferentes); só depois aceita mando invertido, e nunca um resultado que seja do jogo de volta */
+  const doGrupo = C.jogos.filter(j => j.fase === "grupos" && byId[j.casa] && byId[j.fora]);
+  const semMando = doGrupo.filter(j => { const antes = usados.size; aplica(j, norm(byId[j.casa].nome), norm(byId[j.fora].nome), true); return usados.size === antes; });
+  semMando.filter(j => !doGrupo.some(v => v.casa === j.fora && v.fora === j.casa)).forEach(j => aplica(j, norm(byId[j.casa].nome), norm(byId[j.fora].nome)));
   const grupos = [...new Set(C.times.map(t => t.grupo).filter(Boolean))].sort();
   const FASES = { grupos: "Fase de grupos", quartas: "Quartas de final", semis: "Semifinais", final: "Final" };
   const pad = n => String(n).padStart(2, "0");
