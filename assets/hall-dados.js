@@ -39,6 +39,7 @@ const hallDaFama = [
     mostrar: true,
     fundo: "", trofeu: "", link: "campeonato.html?c=87d28a13-90ab-4113-b43a-3ba8eb0235f6",
     campeao: { nome: "Giuseppe Camole", foto: "campeao-giuseppe.jpg" },
+    video: "campeao-video.mp4", capa: "campeao-video-capa.jpg",
     premios: {
       artilheiro: { psn: "Pedrim_el_mago", time: "Matrix FC", foto: "br-artilheiro.jpg", arte: true, stats: { g: 11 } },
       garcom: { parcial: true, stats: { a: 5 }, empate: [
