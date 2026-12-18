@@ -42,8 +42,7 @@ const hallDaFama = [
     video: "campeao-video.mp4", capa: "campeao-video-capa.jpg",
     premios: {
       artilheiro: { psn: "Pedrim_el_mago", time: "Matrix FC", foto: "br-artilheiro.jpg", arte: true, stats: { g: 11 } },
-      garcom: { parcial: true, stats: { a: 5 }, empate: [
-        { psn: "Habutrers", time: "Morpheus FC" }, { psn: "King_Arthur_atbs", time: "Matrix FC" }, { psn: "Rock_Callboaa", time: "ASCENCION FC" }] },
+      garcom: { psn: "King_Arthur_atbs", time: "Matrix FC", foto: "br-garcom.jpg", arte: true, stats: { a: 5 } },
       mvp: { parcial: true, stats: { m: 3 }, empate: [
         { psn: "Godoyy41", time: "Giuseppe Camole" }, { psn: "Vitinhx77", time: "Club União" }] },
       goleiro: { psn: "Dnzin2003", time: "Club União", foto: "br-goleiro.jpg", arte: true, stats: { def: 9, gs: 1 } } } }
