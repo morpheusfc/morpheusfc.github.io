@@ -34,16 +34,14 @@ const hallDaFama = [
       mvp: { parcial: true, stats: { m: 1 }, empate: [
         { psn: "Beica97", time: "Morpheus FC" }, { psn: "DY198802", time: "Toca e passa 26" }, { psn: "KALLEN_COUTINHO", time: "Matrix FC" }] },
       goleiro: { psn: "Castro_CRF_", time: "Toca e passa 26", parcial: true, stats: { def: 2, gs: 0, j: 1 } } } },
-  { id: "brasileirao-fc27", tipo: "brasileirao", nome: "Brasileirão FC27", edicao: "", status: "andamento", ate: "26/11",
+  { id: "brasileirao-fc27", tipo: "brasileirao", nome: "Brasileirão FC27", edicao: "", status: "encerrado",
     campeonato: "87d28a13-90ab-4113-b43a-3ba8eb0235f6",
     mostrar: true,
-    fundo: "", trofeu: "", link: "campeonato.html?c=87d28a13-90ab-4113-b43a-3ba8eb0235f6", campeao: null,
+    fundo: "", trofeu: "", link: "campeonato.html?c=87d28a13-90ab-4113-b43a-3ba8eb0235f6",
+    campeao: { nome: "Giuseppe Camole", foto: "campeao-giuseppe.jpg" },
     premios: {
-      artilheiro: { psn: "Mito_L2_sola", time: "FURIACG", parcial: true, stats: { g: 4, a: 2, j: 3 } },
-      garcom: { psn: "zAlvess7", time: "DESPORTIVO EC", parcial: true, stats: { a: 3, g: 0, j: 2 } },
-      mvp: { parcial: true, stats: { m: 1 }, empate: [
-        { psn: "deivyd_dvd", time: "FURIACG" }, { psn: "Diegomengo0313", time: "Morpheus FC" }, { psn: "Godoyy41", time: "Giuseppe Camole" },
-        { psn: "Jean_PowerS2", time: "FerroVelho" }, { psn: "Lula_Garcia90", time: "Manja Chester" }, { psn: "Mito_L2_sola", time: "FURIACG" },
-        { psn: "Rock_Callboaa", time: "ASCENCION FC" }, { psn: "vader6663143", time: "FerroVelho" }, { psn: "Yan_Rueda", time: "TSIIX ESPORTS" }] },
-      goleiro: { psn: "xandyborges2014", time: "FURIACG", parcial: true, stats: { def: 3, gs: 0, j: 2 } } } }
+      artilheiro: { psn: "Pedrim_el_mago", time: "Matrix FC", foto: "br-artilheiro.jpg", arte: true, stats: { g: 11 } },
+      garcom: { psn: "King_Arthur_atbs", time: "Matrix FC", foto: "br-garcom.jpg", arte: true, stats: { a: 5 } },
+      mvp: { psn: "Godoyy41", time: "Giuseppe Camole", foto: "br-mvp.jpg", arte: true, stats: { m: 3 } },
+      goleiro: { psn: "Dnzin2003", time: "Club União", foto: "br-goleiro.jpg", arte: true, stats: { def: 9, gs: 1 } } } }
 ];
