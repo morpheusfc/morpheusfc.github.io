@@ -34,14 +34,16 @@ const hallDaFama = [
       mvp: { parcial: true, stats: { m: 1 }, empate: [
         { psn: "Beica97", time: "Morpheus FC" }, { psn: "DY198802", time: "Toca e passa 26" }, { psn: "KALLEN_COUTINHO", time: "Matrix FC" }] },
       goleiro: { psn: "Castro_CRF_", time: "Toca e passa 26", parcial: true, stats: { def: 2, gs: 0, j: 1 } } } },
-  { id: "brasileirao-fc27", tipo: "brasileirao", nome: "Brasileirão FC27", edicao: "", status: "encerrado",
+  { id: "brasileirao-fc27", tipo: "brasileirao", nome: "Brasileirão FC27", edicao: "", status: "andamento", ate: "18/12",
     campeonato: "87d28a13-90ab-4113-b43a-3ba8eb0235f6",
     mostrar: true,
     fundo: "", trofeu: "", link: "campeonato.html?c=87d28a13-90ab-4113-b43a-3ba8eb0235f6",
     campeao: { nome: "Giuseppe Camole", foto: "campeao-giuseppe.jpg" },
     premios: {
       artilheiro: { psn: "Pedrim_el_mago", time: "Matrix FC", foto: "br-artilheiro.jpg", arte: true, stats: { g: 11 } },
-      garcom: { psn: "King_Arthur_atbs", time: "Matrix FC", foto: "br-garcom.jpg", arte: true, stats: { a: 5 } },
-      mvp: { psn: "Godoyy41", time: "Giuseppe Camole", foto: "br-mvp.jpg", arte: true, stats: { m: 3 } },
+      garcom: { parcial: true, stats: { a: 5 }, empate: [
+        { psn: "Habutrers", time: "Morpheus FC" }, { psn: "King_Arthur_atbs", time: "Matrix FC" }, { psn: "Rock_Callboaa", time: "ASCENCION FC" }] },
+      mvp: { parcial: true, stats: { m: 3 }, empate: [
+        { psn: "Godoyy41", time: "Giuseppe Camole" }, { psn: "Vitinhx77", time: "Club União" }] },
       goleiro: { psn: "Dnzin2003", time: "Club União", foto: "br-goleiro.jpg", arte: true, stats: { def: 9, gs: 1 } } } }
 ];
