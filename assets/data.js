@@ -51,20 +51,20 @@ const players = [
   {n:"igorferreiragc",p:"CB",o:84,j:23,g:8,a:5,m:1,psn:"igorferreiragc",img:"igor.jpg",aka:[]},
   {n:"Panka1791",p:"ST",o:82,j:61,g:23,a:25,m:5,psn:"Panka1791",img:"panka.jpg",aka:[]},
   {n:"Pettmant",p:"GK",o:91,j:14,g:1,a:0,m:0,psn:"Pettmant",img:"pett.jpg",aka:[]},
-  {n:"Gremista l7l",p:"ST",o:85,j:17,g:15,a:8,m:4,psn:"Gremista l7l",aka:[]},
-  {n:"coelho_everton",p:"ST",o:81,j:3,g:0,a:2,m:1,psn:"coelho_everton",aka:[]},
-  {n:"-GuuhM1T0",p:"CB",o:82,j:18,g:5,a:8,m:1,psn:"-GuuhM1T0",aka:[]},
+  /*{n:"Gremista l7l",p:"ST",o:85,j:17,g:15,a:8,m:4,psn:"Gremista l7l",aka:[]},*/
+  /*{n:"coelho_everton",p:"ST",o:81,j:3,g:0,a:2,m:1,psn:"coelho_everton",aka:[]},*/
+  /*{n:"-GuuhM1T0",p:"CB",o:82,j:18,g:5,a:8,m:1,psn:"-GuuhM1T0",aka:[]},*/
   /*{n:"NEGOOney444",p:"CB",o:88,j:28,g:2,a:0,m:4,psn:"NEGOOney444",aka:[]},*/
-  {n:"tsvgamer",p:"CM",o:84,j:7,g:1,a:3,m:0,psn:"tsvgamer",aka:[]},
-  {n:"KALLEN_COUTINHO",p:"ST",o:86,j:11,g:13,a:3,m:1,psn:"KALLEN_COUTINHO",aka:[]},
-  {n:"LHAndrade10",p:"CM",o:81,j:6,g:0,a:0,m:1,psn:"LHAndrade10",aka:[]},
-  {n:"TheAGuitO",p:"CB",o:74,j:12,g:0,a:0,m:2,psn:"TheAGuitO",aka:[]},
-  {n:"z Alemao 16",p:"CB",o:85,j:6,g:2,a:1,m:1,psn:"z Alemao 16",aka:[]},
-  {n:"Lula_Garcia90",p:"CM",o:82,j:7,g:2,a:0,m:0,psn:"Lula_Garcia90",aka:[]},
-  {n:"Pairulito195",p:"CB",o:81,j:4,g:0,a:1,m:0,psn:"Pairulito195",aka:[]},
-  {n:"Balbenadal",p:"CM",o:81,j:1,g:0,a:0,m:0,psn:"Balbenadal",aka:[]},
-  {n:"xibanca777",p:"CM",o:79,j:3,g:1,a:0,m:1,psn:"xibanca777",aka:[]},
-  {n:"WFBrigido",p:"CM",o:88,j:3,g:0,a:0,m:0,psn:"WFBrigido",aka:[]},
+  /*{n:"tsvgamer",p:"CM",o:84,j:7,g:1,a:3,m:0,psn:"tsvgamer",aka:[]},*/
+  /*{n:"KALLEN_COUTINHO",p:"ST",o:86,j:11,g:13,a:3,m:1,psn:"KALLEN_COUTINHO",aka:[]},*/
+  /*{n:"LHAndrade10",p:"CM",o:81,j:6,g:0,a:0,m:1,psn:"LHAndrade10",aka:[]},*/
+  /*{n:"TheAGuitO",p:"CB",o:74,j:12,g:0,a:0,m:2,psn:"TheAGuitO",aka:[]},*/
+  /*{n:"z Alemao 16",p:"CB",o:85,j:6,g:2,a:1,m:1,psn:"z Alemao 16",aka:[]},*/
+  /*{n:"Lula_Garcia90",p:"CM",o:82,j:7,g:2,a:0,m:0,psn:"Lula_Garcia90",aka:[]},*/
+  /*{n:"Pairulito195",p:"CB",o:81,j:4,g:0,a:1,m:0,psn:"Pairulito195",aka:[]},*/
+  /*{n:"Balbenadal",p:"CM",o:81,j:1,g:0,a:0,m:0,psn:"Balbenadal",aka:[]},*/
+  /*{n:"xibanca777",p:"CM",o:79,j:3,g:1,a:0,m:1,psn:"xibanca777",aka:[]},*/
+  /*{n:"WFBrigido",p:"CM",o:88,j:3,g:0,a:0,m:0,psn:"WFBrigido",aka:[]},*/
   /*{n:"R. Dotti",p:"CM",o:74,j:9,g:1,a:6,m:1,psn:"Dottizao",aka:[]},*/
   /*{n:"Qrooz",p:"CM",o:82,j:18,g:1,a:3,m:0,psn:"rodrigobqueiroz",aka:[]},*/
   /*{n:"RyanFelix055",p:"",o:0,j:0,g:0,a:0,m:0,psn:"RyanFelix055",aka:[]},*/
